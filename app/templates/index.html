@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}HealthPredictor — 30-Day Readmission Risk{% endblock %}
+
+{% block content %}
+<div class="hero text-center">
+    <div class="container">
+        <span class="badge rounded-pill text-bg-secondary mb-3 px-3 py-2">
+            UCI Diabetes 130-US Hospitals Dataset &middot; 101,766 encounters
+        </span>
+        <h1>Will this patient come back within 30 days?</h1>
+        <p class="lead text-muted fs-5">
+            HealthPredictor profiles, cleans, and analyzes ten years of diabetic-patient hospital
+            encounters, then trains a calibrated XGBoost model to estimate 30-day readmission risk —
+            the outcome hospitals are measured on under CMS's Hospital Readmissions Reduction Program.
+        </p>
+        <div class="d-flex gap-2 justify-content-center flex-wrap mt-4">
+            <a class="btn btn-accent btn-lg" href="/predict">Explore the Risk Predictor</a>
+            <a class="btn btn-outline-accent btn-lg" href="/dashboard">View Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body p-4">
+                    <h3 class="h5 fw-semibold mb-2">Data Quality First</h3>
+                    <p class="text-muted mb-0">
+                        Every column is profiled for completeness, value ranges, duplicates, and
+                        consistency before a single feature is engineered — see the full
+                        <a href="/analysis">SQL analysis</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body p-4">
+                    <h3 class="h5 fw-semibold mb-2">Calibrated Predictions</h3>
+                    <p class="text-muted mb-0">
+                        The live model is wrapped in isotonic probability calibration, so the
+                        percentage you see on the <a href="/predict">risk predictor</a> is a real
+                        probability, not just a ranking score.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body p-4">
+                    <h3 class="h5 fw-semibold mb-2">Transparent Methodology</h3>
+                    <p class="text-muted mb-0">
+                        Class imbalance, feature importance, and model limitations are documented
+                        in full on the <a href="/dashboard">dashboard</a> and in the project's
+                        written reports.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mt-5">
+        <div class="card-body p-4 p-md-5">
+            <div class="alert alert-warning mb-0" role="alert">
+                <strong>Not a validated clinical tool.</strong> This is a research and portfolio
+                project built on a historical (1999&ndash;2008), de-identified public dataset. It is
+                not intended to inform, and should never be used for, real patient care, staffing,
+                or insurance decisions.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

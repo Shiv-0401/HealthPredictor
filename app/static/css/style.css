@@ -1,0 +1,211 @@
+:root {
+    --hp-accent: #14b8a6;
+    --hp-accent-strong: #2dd4bf;
+    --hp-accent-soft: rgba(20, 184, 166, 0.15);
+    --hp-green: #34d399;
+    --hp-amber: #fbbf24;
+    --hp-red: #f87171;
+}
+
+body {
+    background-color: #0a1414;
+    background-image: radial-gradient(circle at 15% 0%, rgba(20, 184, 166, 0.14), transparent 45%),
+        radial-gradient(circle at 90% 10%, rgba(52, 211, 153, 0.10), transparent 40%);
+    background-attachment: fixed;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, #14b8a6, #34d399);
+    color: #052e2b;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.nav-btn {
+    color: #cdeee8;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-btn:hover {
+    color: #fff;
+    background-color: rgba(20, 184, 166, 0.15);
+    border-color: rgba(20, 184, 166, 0.4);
+}
+
+.btn-accent {
+    background-color: var(--hp-accent);
+    border-color: var(--hp-accent);
+    color: #052e2b;
+    font-weight: 600;
+}
+
+.btn-accent:hover {
+    background-color: var(--hp-accent-strong);
+    border-color: var(--hp-accent-strong);
+    color: #052e2b;
+}
+
+.btn-outline-accent {
+    color: var(--hp-accent-strong);
+    border-color: rgba(45, 212, 191, 0.5);
+}
+
+.btn-outline-accent:hover {
+    background-color: var(--hp-accent-soft);
+    color: #fff;
+    border-color: var(--hp-accent-strong);
+}
+
+/* --- Hero ------------------------------------------------------------ */
+
+.hero {
+    padding: 5.5rem 0 3.5rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff, #b7ffef 55%, #14b8a6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero .lead {
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Cards ------------------------------------------------------------ */
+
+.card {
+    background-color: #0f1e1c;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 1rem;
+}
+
+.card.hero-card {
+    border-color: rgba(20, 184, 166, 0.35);
+    box-shadow: 0 20px 60px rgba(20, 184, 166, 0.12);
+}
+
+.card:hover {
+    border-color: rgba(20, 184, 166, 0.35);
+}
+
+/* --- Stat tiles --------------------------------------------------------- */
+
+.stat-tile {
+    text-align: center;
+    padding: 1.75rem 1rem;
+}
+
+.stat-value {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--hp-accent-strong);
+    line-height: 1;
+}
+
+.stat-label {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: #9adfd4;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* --- Figures ------------------------------------------------------------- */
+
+.figure-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #fff;
+}
+
+/* --- Risk badges --------------------------------------------------------- */
+
+.risk-indicator {
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.risk-card.risk-low { border-color: rgba(52, 211, 153, 0.4); box-shadow: 0 20px 50px rgba(52, 211, 153, 0.1); }
+.risk-card.risk-low .risk-indicator { color: var(--hp-green); }
+
+.risk-card.risk-medium { border-color: rgba(251, 191, 36, 0.4); box-shadow: 0 20px 50px rgba(251, 191, 36, 0.1); }
+.risk-card.risk-medium .risk-indicator { color: var(--hp-amber); }
+
+.risk-card.risk-high { border-color: rgba(248, 113, 113, 0.4); box-shadow: 0 20px 50px rgba(248, 113, 113, 0.1); }
+.risk-card.risk-high .risk-indicator { color: var(--hp-red); }
+
+.badge-risk-low { background-color: var(--hp-green); color: #052e2b; }
+.badge-risk-medium { background-color: var(--hp-amber); color: #052e2b; }
+.badge-risk-high { background-color: var(--hp-red); color: #2b0505; }
+
+/* --- Gauge --------------------------------------------------------------- */
+
+.gauge-wrap {
+    max-width: 20rem;
+    margin: 0 auto;
+}
+
+.gauge-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.gauge-value {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-top: -1rem;
+}
+
+.gauge-caption {
+    font-size: 0.78rem;
+    color: #9adfd4;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* --- Tables ---------------------------------------------------------------- */
+
+.table > :not(caption) > * > * {
+    background-color: transparent;
+    color: inherit;
+}
+
+.table thead th {
+    color: #9adfd4;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    border-bottom-color: rgba(20, 184, 166, 0.3);
+}
+
+/* --- Forms ----------------------------------------------------------------- */
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--hp-accent);
+    box-shadow: 0 0 0 0.25rem var(--hp-accent-soft);
+}

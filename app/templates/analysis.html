@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}HealthPredictor — SQL Analysis{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">SQL Analysis</h1>
+        <p class="text-muted">
+            Descriptive queries run against the SQLite database built from the raw encounters
+            (<code>src/sql_queries.py</code>).
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            {% for table in tables %}
+            <div class="card mb-4">
+                <div class="card-body p-4">
+                    <h4 class="fw-semibold mb-1">{{ table.title }}</h4>
+                    <p class="text-muted small mb-3">{{ table.description }}</p>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    {% for column in table.columns %}
+                                    <th>{{ column }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in table.rows %}
+                                <tr>
+                                    {% for value in row %}
+                                    <td>{{ value }}</td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="text-center mt-4">
+                <a href="/dashboard" class="btn btn-outline-accent">View Dashboard</a>
+                <a href="/predict" class="btn btn-accent">Try the Risk Predictor</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
