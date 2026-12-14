@@ -743,3 +743,16 @@ code,
 .site-footer strong {
     color: var(--ink);
 }
+
+.sheet-after {
+    margin-top: 1rem;
+}
+
+.readouts,
+.readout-value {
+    margin: 0;
+}
+
+.mon-amber {
+    color: var(--mon-amber);
+}
