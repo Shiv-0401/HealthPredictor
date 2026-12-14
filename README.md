@@ -11,6 +11,29 @@ This is a portfolio/research project, not a validated clinical tool. See
 [Limitations and Ethical Considerations](#limitations-and-ethical-considerations)
 before drawing any conclusions from it.
 
+## Design
+
+The web app is styled after clinical software and a bedside patient monitor. Input and analysis
+pages sit on a cool clinical-mint background. The predict form reads like a sectioned patient
+intake sheet. The result appears on a black monitor screen: a large IBM Plex Mono risk reading, a
+sweeping green ECG trace (still when reduced motion is on) and the inputs as cyan and amber
+readouts. Risk is always labelled in text (LOW / MODERATE / HIGH, plus an arrow tag on flagged
+inputs), so it never depends on colour alone.
+
+| Intake sheet | Bedside monitor result |
+|---|---|
+| ![Predict form](docs/screenshots/predict.png) | ![Result monitor](docs/screenshots/result.png) |
+
+| Dashboard | SQL analysis |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Analysis](docs/screenshots/analysis.png) |
+
+| Home | Phone (375px): intake, result, dashboard |
+|---|---|
+| ![Home](docs/screenshots/home.png) | ![Predict mobile](docs/screenshots/predict-mobile.png) ![Result mobile](docs/screenshots/result-mobile.png) ![Dashboard mobile](docs/screenshots/dashboard-mobile.png) |
+
+Run the web app with `python3 app/app.py` (serves on port 5003).
+
 ## Dataset
 
 **Source:** [UCI Machine Learning Repository, dataset 296](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008)

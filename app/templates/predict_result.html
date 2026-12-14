@@ -3,119 +3,84 @@
 {% block title %}HealthPredictor — Prediction Result{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="text-center mb-4">
-        <h1 class="fw-bold">Readmission Risk Result</h1>
-        <p class="text-muted">Based on the patient details you entered.</p>
-    </div>
+{% set risk_label = {"Low": "LOW", "Medium": "MODERATE", "High": "HIGH"}[risk_tier] %}
+<div class="page">
+    <div class="wrap">
+        <div class="page-head">
+            <span class="eyebrow">Result &middot; 30-day readmission</span>
+            <h1>Readmission Risk Monitor</h1>
+            <p>Calibrated output from the model for the patient details entered on the intake sheet.</p>
+        </div>
 
-    <div class="row justify-content-center">
-        <div class="col-lg-7">
+        <section class="monitor" aria-label="Readmission risk monitor">
+            <div class="monitor-bar">
+                <span>Readmit screen &middot; 30D</span>
+                <span>Model XGB &middot; isotonic calibrated</span>
+            </div>
 
-            <div class="card text-center mb-4 risk-card risk-{{ risk_tier|lower }}">
-                <div class="card-body py-5">
-                    <h2 class="text-muted mb-3 h6 text-uppercase" style="letter-spacing: .08em;">
-                        30-Day Readmission Risk
-                    </h2>
-                    <div class="risk-indicator mb-2">{{ risk_tier|upper }} RISK</div>
-                    <p class="text-muted mb-0">Calibrated probability of readmission within 30 days</p>
+            <div class="monitor-main">
+                <div>
+                    <div class="ecg-label">II &middot; ECG</div>
+                    <svg class="ecg" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <line class="grid-line" x1="0" y1="22" x2="600" y2="22"/>
+                        <line class="grid-line" x1="0" y1="45" x2="600" y2="45"/>
+                        <line class="grid-line" x1="0" y1="68" x2="600" y2="68"/>
+                        <path class="trace" pathLength="600"
+                              d="M0,55 H40 l8,-6 l8,6 H70 l6,-45 l8,70 l6,-25 H120 l10,-9 l10,9 H190
+                                 l8,-6 l8,6 H220 l6,-45 l8,70 l6,-25 H270 l10,-9 l10,9 H340
+                                 l8,-6 l8,6 H370 l6,-45 l8,70 l6,-25 H420 l10,-9 l10,9 H490
+                                 l8,-6 l8,6 H520 l6,-45 l8,70 l6,-25 H570 l10,-9 l10,9 H600"/>
+                    </svg>
+                </div>
 
-                    <div class="gauge-wrap mt-3">
-                        <svg viewBox="0 0 200 120" class="gauge-svg" role="img"
-                             aria-label="Risk gauge: {{ probability_pct }} percent probability of readmission">
-                            <defs>
-                                <linearGradient id="riskGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                    <stop offset="0%" stop-color="#34d399"/>
-                                    <stop offset="55%" stop-color="#fbbf24"/>
-                                    <stop offset="100%" stop-color="#f87171"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M10,100 A90,90 0 0 1 190,100" fill="none" stroke="url(#riskGradient)"
-                                  stroke-width="14" stroke-linecap="round"/>
-                            <line id="risk-needle" x1="100" y1="100" x2="100" y2="24"
-                                  stroke="#e6f7f3" stroke-width="3" stroke-linecap="round"
-                                  style="transform-origin: 100px 100px; transform: rotate(-90deg);
-                                         transition: transform 1.1s cubic-bezier(.34,1.56,.64,1);"></line>
-                            <circle cx="100" cy="100" r="6" fill="#e6f7f3"/>
-                        </svg>
-                        <div class="gauge-value">{{ probability_pct }}<span class="text-muted fs-4">%</span></div>
-                        <div class="gauge-caption">Probability of readmission</div>
-                    </div>
-
-                    <p class="text-muted small mt-4 mb-0">
-                        This is a calibrated probability from a machine-learning model trained on
-                        historical data — not a diagnosis or clinical recommendation.
-                    </p>
+                <div class="reading risk-{{ risk_tier|lower }}">
+                    <div class="reading-label">Readmission risk &middot; 30 day</div>
+                    <div class="reading-value">{{ probability_pct }}<span class="unit">%</span></div>
+                    <div class="risk-tag">{{ risk_label }} RISK</div>
+                    <p class="reading-scale">Calibrated probability of readmission within 30 days.</p>
                 </div>
             </div>
 
-            <div class="card mb-4">
-                <div class="card-body p-4">
-                    <h5 class="fw-semibold mb-3">Patient Details Entered</h5>
-                    <div class="row g-3 text-center">
-                        <div class="col-6 col-md-3">
-                            <div class="stat-value fs-4">{{ form.age_group }}</div>
-                            <div class="stat-label">Age Group</div>
-                        </div>
-                        <div class="col-6 col-md-3">
-                            <div class="stat-value fs-4">{{ form.number_diagnoses }}</div>
-                            <div class="stat-label">Diagnoses</div>
-                        </div>
-                        <div class="col-6 col-md-3">
-                            <div class="stat-value fs-4">{{ form.num_medications }}</div>
-                            <div class="stat-label">Medications</div>
-                        </div>
-                        <div class="col-6 col-md-3">
-                            <div class="stat-value fs-4">{{ form.time_in_hospital }}</div>
-                            <div class="stat-label">Days in Hospital</div>
-                        </div>
-                        <div class="col-6 col-md-3">
-                            <div class="stat-value fs-4">{{ form.number_inpatient }}</div>
-                            <div class="stat-label">Prior Inpatient</div>
-                        </div>
-                        <div class="col-6 col-md-3">
-                            <div class="stat-value fs-4">{{ form.number_emergency }}</div>
-                            <div class="stat-label">Prior Emergency</div>
-                        </div>
-                        <div class="col-6 col-md-3">
-                            <div class="stat-value fs-4">{{ form.insulin|capitalize }}</div>
-                            <div class="stat-label">On Insulin</div>
-                        </div>
-                        <div class="col-6 col-md-3">
-                            <div class="stat-value fs-4">{{ form.diabetes_med|capitalize }}</div>
-                            <div class="stat-label">On Diabetes Med</div>
-                        </div>
-                    </div>
+            {% set readouts = [
+                ("Age group", form.age_group, false),
+                ("Stay (days)", form.time_in_hospital, false),
+                ("Prior inpatient", form.number_inpatient, form.number_inpatient|float > 0),
+                ("Prior ER", form.number_emergency, form.number_emergency|float > 0),
+                ("Diagnoses", form.number_diagnoses, false),
+                ("Medications", form.num_medications, false),
+                ("Insulin", form.insulin|upper, false),
+                ("Diabetes med", form.diabetes_med|upper, false),
+            ] %}
+            <dl class="readouts">
+                {% for label, value, elevated in readouts %}
+                <div class="readout{% if elevated %} is-elevated{% endif %}">
+                    <dt class="readout-label">
+                        <span>{{ label }}</span>
+                        {% if elevated %}<span>&#9650; ELEV</span>{% endif %}
+                    </dt>
+                    <dd class="readout-value">{{ value }}</dd>
                 </div>
-            </div>
+                {% endfor %}
+            </dl>
+            <p class="readouts-caption">
+                Inputs on file. <span class="mon-amber">&#9650; ELEV</span> marks prior inpatient or ER
+                use &mdash; the strongest risk drivers you can enter here, based on the model's overall
+                feature importance. These flags do not explain this one patient's result.
+            </p>
+        </section>
 
-            <div class="d-flex gap-2 flex-wrap">
-                <a href="/predict" class="btn btn-outline-accent flex-fill">Predict Another Patient</a>
-                <a href="/dashboard" class="btn btn-outline-accent flex-fill">View Dashboard</a>
-            </div>
+        <div class="notice">
+            <strong>Not a validated clinical tool</strong>
+            <p>
+                This is a calibrated probability from a machine-learning model trained on historical
+                data &mdash; not a diagnosis or clinical recommendation.
+            </p>
+        </div>
+
+        <div class="btn-row">
+            <a href="/predict" class="btn btn-primary">New intake sheet</a>
+            <a href="/dashboard" class="btn btn-secondary">View dashboard</a>
         </div>
     </div>
 </div>
-{% endblock %}
-
-{% block scripts %}
-<script>
-    (function () {
-        // Predicted probabilities cluster well under 20% (this model's
-        // "High" risk tier starts around 15%) — a 0-100 gauge scale
-        // would leave the needle barely off zero for nearly every
-        // patient, so the needle is scaled against a 0-50% range
-        // instead for a readable sweep. The displayed number is always
-        // the true, uncapped probability.
-        var needle = document.getElementById("risk-needle");
-        var value = {{ probability_pct }};
-        var GAUGE_MAX = 50;
-        var deg = -90 + (Math.max(0, Math.min(GAUGE_MAX, value)) / GAUGE_MAX) * 180;
-        requestAnimationFrame(function () {
-            requestAnimationFrame(function () {
-                needle.style.transform = "rotate(" + deg + "deg)";
-            });
-        });
-    })();
-</script>
 {% endblock %}
