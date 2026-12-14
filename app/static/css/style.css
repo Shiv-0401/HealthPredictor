@@ -84,8 +84,7 @@ p {
     margin: 0 0 1rem;
 }
 
-code,
-.mono {
+code {
     font-family: var(--font-mono);
 }
 
@@ -424,13 +423,6 @@ figure.card {
     border-color: var(--teal);
 }
 
-.field .hint {
-    display: block;
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-top: 0.25rem;
-}
-
 .segmented {
     display: flex;
     border: 1px solid var(--muted);
@@ -477,6 +469,7 @@ figure.card {
     border: 1px dashed var(--border);
     border-radius: var(--radius);
     padding: 0.6rem 0.75rem;
+    margin: 0;
     align-self: end;
 }
 
@@ -615,7 +608,7 @@ figure.card {
 
 .readouts {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
     background: var(--muted);
     border: 1px solid var(--muted);
@@ -623,7 +616,7 @@ figure.card {
 }
 
 @media (min-width: 720px) {
-    .readouts { grid-template-columns: repeat(4, 1fr); }
+    .readouts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .readout {
@@ -638,6 +631,7 @@ figure.card {
 
 .readout-label {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.5rem;
     font-size: 0.68rem;
