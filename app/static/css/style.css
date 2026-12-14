@@ -463,16 +463,6 @@ figure.card {
     outline-offset: -4px;
 }
 
-.lab-note {
-    font-size: 0.85rem;
-    color: var(--muted);
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-    padding: 0.6rem 0.75rem;
-    margin: 0;
-    align-self: end;
-}
-
 .lab-note span {
     font-family: var(--font-mono);
     color: var(--ink);
@@ -743,7 +733,7 @@ figure.card {
 }
 
 .sheet-after {
-    margin-top: 1rem;
+    margin: 1rem 0 0.4rem;
 }
 
 .readouts,

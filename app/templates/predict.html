@@ -49,7 +49,7 @@
 
             <fieldset class="sheet-section">
                 <legend><span class="num">02</span> Admission</legend>
-                <div class="fields fields-3">
+                <div class="fields">
                     <div class="field">
                         <label for="time_in_hospital">Length of stay (days)</label>
                         <input type="number" min="1" max="14" step="1" id="time_in_hospital" name="time_in_hospital"
@@ -65,26 +65,16 @@
                         <input type="number" min="0" max="50" step="1" id="number_emergency" name="number_emergency"
                                value="{{ form.number_emergency if form else 0 }}" required>
                     </div>
-                </div>
-            </fieldset>
-
-            <fieldset class="sheet-section">
-                <legend><span class="num">03</span> Labs</legend>
-                <div class="fields">
                     <div class="field">
                         <label for="number_diagnoses">Diagnoses on record</label>
                         <input type="number" min="0" max="20" step="1" id="number_diagnoses" name="number_diagnoses"
                                value="{{ form.number_diagnoses if form else 5 }}" required>
                     </div>
-                    <p class="lab-note">
-                        <span>A1C</span> and <span>max glucose</span> are not entered here &mdash; the model
-                        fills them with dataset-typical values.
-                    </p>
                 </div>
             </fieldset>
 
             <fieldset class="sheet-section">
-                <legend><span class="num">04</span> Medications</legend>
+                <legend><span class="num">03</span> Medications</legend>
                 <div class="fields fields-3">
                     <div class="field">
                         <label for="num_medications">Active medications</label>
@@ -117,7 +107,12 @@
             </div>
         </form>
 
-        <p class="muted small sheet-after">
+        <p class="muted small sheet-after lab-note">
+            <span>A1C</span> and <span>max glucose</span> are not entered here &mdash; the model fills them
+            with dataset-typical values.
+        </p>
+
+        <p class="muted small">
             Fields not asked here (diagnosis type, discharge circumstances, lab results, etc.)
             are filled with dataset-wide typical values. See <a href="/dashboard">the dashboard</a>
             for the model's full feature list and limitations.
