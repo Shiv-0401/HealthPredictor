@@ -249,6 +249,10 @@ code,
     margin-bottom: 0.35rem;
 }
 
+figure.card {
+    margin: 0;
+}
+
 .grid {
     display: grid;
     gap: 1rem;
