@@ -27,6 +27,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
+from matplotlib.patches import Patch
 from sklearn.metrics import roc_curve
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -39,8 +40,36 @@ FIGURES_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "rep
 
 AGE_GROUP_ORDER = ["Young", "Middle-aged", "Senior", "Elderly"]
 
-sns.set_theme(style="whitegrid")
-PALETTE = {"primary": "#2C6E9C", "secondary": "#E07B39", "accent": "#4A9B7F", "muted": "#8C8C8C"}
+# Clinical chart styling, matching the web app: white plot area, teal as
+# the primary series, light-surface risk colours (moderate/high) for
+# secondary series and alerts, ink text and mint-border gridlines.
+PALETTE = {
+    "primary": "#0F766E",    # scrubs teal
+    "secondary": "#B45309",  # risk: moderate
+    "alert": "#B91C1C",      # risk: high
+    "ink": "#12232E",
+    "muted": "#4F6470",
+    "grid": "#C5DDD8",
+    "background": "#E4F2EF",
+}
+
+sns.set_theme(
+    style="whitegrid",
+    rc={
+        "figure.facecolor": "#FFFFFF",
+        "axes.facecolor": "#FFFFFF",
+        "axes.edgecolor": PALETTE["grid"],
+        "grid.color": PALETTE["grid"],
+        "text.color": PALETTE["ink"],
+        "axes.labelcolor": PALETTE["ink"],
+        "axes.titlecolor": PALETTE["ink"],
+        "xtick.color": PALETTE["muted"],
+        "ytick.color": PALETTE["muted"],
+        "font.family": "sans-serif",
+        "font.sans-serif": ["IBM Plex Sans", "DejaVu Sans"],
+        "axes.titleweight": "semibold",
+    },
+)
 
 
 def _savefig(fig, filename):
@@ -77,7 +106,7 @@ def plot_feature_importance(model, feature_columns, top_n=15):
     importances = get_feature_importance(model, feature_columns, top_n=top_n).sort_values()
 
     fig, ax = plt.subplots(figsize=(8, 6))
-    ax.barh(importances.index, importances.values, color=PALETTE["accent"])
+    ax.barh(importances.index, importances.values, color=PALETTE["primary"])
     ax.set_xlabel("XGBoost Feature Importance (gain)")
     ax.set_title(f"Top {top_n} Features — 30-Day Readmission Model")
     return _savefig(fig, "feature_importance.png")
@@ -85,15 +114,17 @@ def plot_feature_importance(model, feature_columns, top_n=15):
 
 def plot_roc_curve(models, y_test):
     fig, ax = plt.subplots(figsize=(6, 6))
-    colors = [PALETTE["primary"], PALETTE["secondary"]]
+    # Distinct line styles as well as colours, so the curves stay
+    # distinguishable without relying on colour alone.
+    styles = [(PALETTE["primary"], "-"), (PALETTE["secondary"], "--")]
 
-    for (name, result), color in zip(models.items(), colors):
+    for (name, result), (color, linestyle) in zip(models.items(), styles):
         probabilities = result["metrics"]["probabilities"]
         fpr, tpr, _ = roc_curve(y_test, probabilities)
         auc = result["metrics"]["auc_roc"]
-        ax.plot(fpr, tpr, label=f"{name} (AUC = {auc:.3f})", color=color, linewidth=2)
+        ax.plot(fpr, tpr, label=f"{name} (AUC = {auc:.3f})", color=color, linestyle=linestyle, linewidth=2)
 
-    ax.plot([0, 1], [0, 1], linestyle="--", color=PALETTE["muted"], label="Random (AUC = 0.500)")
+    ax.plot([0, 1], [0, 1], linestyle=":", color=PALETTE["muted"], label="Random (AUC = 0.500)")
     ax.set_xlabel("False Positive Rate")
     ax.set_ylabel("True Positive Rate")
     ax.set_title("ROC Curve — 30-Day Readmission Prediction")
@@ -116,8 +147,15 @@ def plot_missing_data_heatmap(raw_df=None, sample_size=500, random_state=42):
 
     fig, ax = plt.subplots(figsize=(9, 7))
     sns.heatmap(
-        missing_matrix.T, cbar=False, cmap=["#EAEAEA", PALETTE["secondary"]],
+        missing_matrix.T, cbar=False, cmap=[PALETTE["background"], PALETTE["alert"]],
         yticklabels=True, xticklabels=False, ax=ax,
+    )
+    ax.legend(
+        handles=[
+            Patch(facecolor=PALETTE["alert"], label="Missing"),
+            Patch(facecolor=PALETTE["background"], edgecolor=PALETTE["grid"], label="Present"),
+        ],
+        loc="upper right", bbox_to_anchor=(1.0, 1.12), ncol=2, frameon=False,
     )
     ax.set_title(f"Missing Data Pattern — columns with any gaps (sample of {len(sample):,} encounters)")
     ax.set_xlabel("Encounters (sampled)")

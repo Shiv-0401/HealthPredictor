@@ -3,49 +3,42 @@
 {% block title %}HealthPredictor — Dashboard{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="text-center mb-5">
-        <h1 class="fw-bold">Dashboard</h1>
-        <p class="text-muted">Key stats and figures from the full data pipeline.</p>
-    </div>
+<div class="page">
+    <div class="wrap">
+        <div class="page-head">
+            <span class="eyebrow">Ward overview</span>
+            <h1>Dashboard</h1>
+            <p>Key stats and figures from the full data pipeline.</p>
+        </div>
 
-    <div class="row g-4 justify-content-center mb-5">
-        <div class="col-6 col-md-4">
-            <div class="card stat-tile h-100">
-                <div class="stat-value">{{ "{:,}".format(stats.total_patients) }}</div>
-                <div class="stat-label">Patients Analyzed</div>
+        <div class="kpis">
+            <div class="kpi kpi-hr">
+                <div class="kpi-label">Patients analyzed</div>
+                <div class="kpi-value">{{ "{:,}".format(stats.total_patients) }}</div>
+            </div>
+            <div class="kpi kpi-amber">
+                <div class="kpi-label">30-day readmission rate</div>
+                <div class="kpi-value">{{ stats.readmission_rate_pct }}%</div>
+            </div>
+            <div class="kpi kpi-spo2">
+                <div class="kpi-label">Model AUC-ROC</div>
+                <div class="kpi-value">{{ stats.auc_roc }}</div>
             </div>
         </div>
-        <div class="col-6 col-md-4">
-            <div class="card stat-tile h-100">
-                <div class="stat-value">{{ stats.readmission_rate_pct }}%</div>
-                <div class="stat-label">30-Day Readmission Rate</div>
-            </div>
-        </div>
-        <div class="col-6 col-md-4">
-            <div class="card stat-tile h-100">
-                <div class="stat-value">{{ stats.auc_roc }}</div>
-                <div class="stat-label">Model AUC-ROC</div>
-            </div>
-        </div>
-    </div>
 
-    <div class="row g-4">
-        {% for figure in figures %}
-        <div class="col-md-6">
-            <div class="card h-100">
-                <div class="card-body p-4">
-                    <h5 class="fw-semibold mb-3">{{ figure.title }}</h5>
-                    <img src="/report-figures/{{ figure.filename }}" class="figure-image" alt="{{ figure.title }}">
-                </div>
-            </div>
+        <div class="grid grid-2">
+            {% for figure in figures %}
+            <figure class="card">
+                <h2>{{ figure.title }}</h2>
+                <img src="/report-figures/{{ figure.filename }}" class="figure-image" alt="{{ figure.title }}">
+            </figure>
+            {% endfor %}
         </div>
-        {% endfor %}
-    </div>
 
-    <div class="text-center mt-5">
-        <a href="/predict" class="btn btn-accent btn-lg">Try the Risk Predictor</a>
-        <a href="/analysis" class="btn btn-outline-accent btn-lg">View SQL Analysis</a>
+        <div class="btn-row">
+            <a href="/predict" class="btn btn-primary">Try the risk predictor</a>
+            <a href="/analysis" class="btn btn-secondary">View SQL analysis</a>
+        </div>
     </div>
 </div>
 {% endblock %}
